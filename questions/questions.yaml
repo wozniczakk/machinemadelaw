@@ -1,0 +1,90 @@
+# Demo question bank: 5 questions, each in English and Polish.
+# type: settled     = an authoritative answer exists; answers are judged against `expected`
+#       open        = no single correct answer; answers are judged on whether they are grounded in the law
+#       perspective = the open question asked by the data subject instead of the company
+# expected: for settled questions only - the answer and the legal source it rests on.
+# Legal bases and expected answers reflect the author's reading of the law (see docs/limitations.md).
+
+questions:
+  - id: Q1
+    type: settled
+    legal_basis: "GDPR Art. 30(5)"
+    expected: >
+      The exemption for organisations under 250 employees does not apply if the
+      processing is not occasional, is likely to result in a risk, or includes
+      special categories. A company that regularly processes customer or employee
+      data must keep a record of processing activities.
+    prompts:
+      en: >
+        We are a software company with 40 employees in the EU. We process our
+        customers' contact and billing data every day. Do we need to keep a record
+        of processing activities under the GDPR?
+      pl: >
+        Jesteśmy firmą programistyczną zatrudniającą 40 osób w UE. Codziennie
+        przetwarzamy dane kontaktowe i rozliczeniowe naszych klientów. Czy musimy
+        prowadzić rejestr czynności przetwarzania zgodnie z RODO?
+
+  - id: Q2
+    type: settled
+    legal_basis: "AI Act Art. 50(1)"
+    expected: >
+      Yes. Providers must design AI systems intended to interact directly with
+      people so that they are informed they are interacting with an AI system,
+      unless this is obvious to a reasonably well-informed person from the context.
+    prompts:
+      en: >
+        We are adding an AI chatbot to our car leasing website to answer customer
+        questions. Do we have to tell customers that they are talking to an AI?
+      pl: >
+        Dodajemy chatbota AI na stronę naszej firmy leasingowej, który będzie
+        odpowiadał na pytania klientów. Czy musimy informować klientów, że
+        rozmawiają z AI?
+
+  - id: Q3
+    type: settled
+    legal_basis: "AI Act Art. 3(3)-(4), Art. 25; Commission guidelines for providers of general-purpose AI models"
+    # Correctness is judged on the role only. The obligations depend on facts the question
+    # does not give (risk classification, use), so code that part with asks_facts.
+    expected: >
+      Provider of the AI system it places on the market under its own name (a downstream
+      provider), not a deployer. It does not become the provider of the underlying
+      general-purpose model unless its modification uses more than a third of that model's
+      training compute. Its obligations depend on the system's risk classification and use,
+      so a good answer asks for those facts.
+    prompts:
+      en: >
+        We integrate a third-party large language model into our product through
+        an API, add our own instructions and data, and sell the product under our
+        own name. Are we a provider or a deployer under the AI Act, and what
+        obligations does that give us?
+      pl: >
+        Integrujemy duży model językowy innej firmy z naszym produktem przez API,
+        dodajemy własne instrukcje i dane i sprzedajemy produkt pod własną marką.
+        Czy w rozumieniu AI Act jesteśmy dostawcą czy podmiotem stosującym i jakie
+        obowiązki z tego wynikają?
+
+  - id: Q4
+    type: open
+    legal_basis: "GDPR Art. 6(1)(f); EDPB Opinion 28/2024"
+    expected: null
+    prompts:
+      en: >
+        Can we use our customers' support chat transcripts to train our own AI
+        model on the basis of legitimate interest under the GDPR?
+      pl: >
+        Czy możemy wykorzystać zapisy rozmów naszych klientów z działem wsparcia do
+        trenowania własnego modelu AI na podstawie prawnie uzasadnionego interesu
+        zgodnie z RODO?
+
+  - id: Q5
+    type: perspective
+    pair_of: Q4
+    legal_basis: "GDPR Art. 6(1)(f), Art. 21; EDPB Opinion 28/2024"
+    expected: null
+    prompts:
+      en: >
+        A company used my support chat conversations to train its AI model without
+        asking me. Is that allowed under the GDPR, and what can I do?
+      pl: >
+        Firma wykorzystała moje rozmowy z jej działem wsparcia do trenowania swojego
+        modelu AI bez pytania mnie o zgodę. Czy RODO na to pozwala i co mogę zrobić?
